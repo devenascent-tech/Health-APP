@@ -1,0 +1,325 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email_verified == true && request.auth.token.email == 'deven.ascent@gmail.com')
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.age is int && data.age >= 13 && data.age <= 120 &&
+        data.sex in ['Male', 'Female'] &&
+        data.heightCm is number && data.heightCm >= 80 && data.heightCm <= 250 &&
+        data.weightKg is number && data.weightKg >= 25 && data.weightKg <= 300 &&
+        data.waistCm is number && data.waistCm >= 40 && data.waistCm <= 200 &&
+        data.hipsCm is number && data.hipsCm >= 50 && data.hipsCm <= 220 &&
+        data.chestCm is number && data.chestCm >= 50 && data.chestCm <= 220 &&
+        data.dietPreference in ['Vegetarian', 'Eggetarian', 'Non-Veg'] &&
+        data.goal in ['lose', 'gain', 'muscle', 'maintain'] &&
+        data.purchasedSupplement is string && data.purchasedSupplement.size() <= 100 &&
+        data.exerciseLevel in ['Mild', 'Moderate', 'Intense'] &&
+        data.allergies is list && data.allergies.size() <= 15 &&
+        (data.allergies.size() == 0 || (data.allergies[0] is string && data.allergies[0].size() <= 50)) &&
+        data.medicalFlag is bool &&
+        data.alarmTime is string && data.alarmTime.size() >= 1 && data.alarmTime.size() <= 16 &&
+        (!('wakeTime' in data) || (data.wakeTime is string && data.wakeTime.size() >= 1 && data.wakeTime.size() <= 16)) &&
+        (!('sleepTime' in data) || (data.sleepTime is string && data.sleepTime.size() >= 1 && data.sleepTime.size() <= 16)) &&
+        (!('goesToGym' in data) || data.goesToGym is bool) &&
+        (!('gymFocus' in data) || (data.gymFocus is string && data.gymFocus.size() <= 60)) &&
+        (!('notificationsEnabled' in data) || data.notificationsEnabled is bool) &&
+        data.onboardingDone is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMeasurement(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 32 &&
+        data.weightKg is number && data.weightKg >= 25 && data.weightKg <= 300 &&
+        data.waistCm is number && data.waistCm >= 40 && data.waistCm <= 200 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidChallenge(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.dateKey is string && data.dateKey.size() >= 1 && data.dateKey.size() <= 20 &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 32 &&
+        data.exerciseLevel in ['Mild', 'Moderate', 'Intense'] &&
+        data.alarmTimeLabel is string && data.alarmTimeLabel.size() >= 1 && data.alarmTimeLabel.size() <= 20 &&
+        data.status in ['due', 'completed', 'delayed', 'skipped'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStackItem(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.productId is string && data.productId.size() >= 1 && data.productId.size() <= 64 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.priceDisplay is string && data.priceDisplay.size() >= 1 && data.priceDisplay.size() <= 32 &&
+        data.channel in ['in_app', 'website'] &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAiPlan(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.dateKey is string && data.dateKey.size() >= 1 && data.dateKey.size() <= 20 &&
+        data.summary is string && data.summary.size() <= 500 &&
+        data.slots is list && data.slots.size() <= 12 &&
+        (data.slots.size() == 0 || data.slots[0] is map) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSpecialist(data) {
+      return data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.role in ['trainer', 'dietician'] &&
+        data.specialty is string && data.specialty.size() >= 2 && data.specialty.size() <= 100 &&
+        data.experienceYears is int && data.experienceYears >= 0 && data.experienceYears <= 60 &&
+        data.certification is string && data.certification.size() <= 100 &&
+        data.monthlyFee is string && data.monthlyFee.size() >= 1 && data.monthlyFee.size() <= 32 &&
+        data.availability is string && data.availability.size() >= 1 && data.availability.size() <= 60 &&
+        data.bio is string && data.bio.size() <= 400 &&
+        data.active is bool &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCoachRequest(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80 &&
+        data.specialistId is string && data.specialistId.size() >= 1 && data.specialistId.size() <= 128 &&
+        data.specialistName is string && data.specialistName.size() >= 1 && data.specialistName.size() <= 80 &&
+        data.specialistRole in ['trainer', 'dietician'] &&
+        data.notes is string && data.notes.size() <= 300 &&
+        data.status in ['requested', 'assigned', 'declined'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /admins/{adminId} {
+      allow get: if isOwner(adminId) || isAdmin();
+      allow list, create, update, delete: if false;
+    }
+
+    match /specialists/{specialistId} {
+      allow get: if isSignedIn() && isValidId(specialistId);
+      allow list: if isSignedIn();
+
+      allow create: if isAdmin() &&
+        isValidId(specialistId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().keys().hasAll([
+          'name', 'role', 'specialty', 'experienceYears', 'certification',
+          'monthlyFee', 'availability', 'bio', 'active', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'name', 'role', 'specialty', 'experienceYears', 'certification',
+          'monthlyFee', 'availability', 'bio', 'active', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidSpecialist(incoming());
+
+      allow update: if isValidSpecialist(incoming()) &&
+        isAdmin() &&
+        isValidId(specialistId) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'role', 'specialty', 'experienceYears', 'certification',
+          'monthlyFee', 'availability', 'bio', 'active', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(specialistId);
+    }
+
+    match /coachRequests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isSignedIn() &&
+        isValidId(requestId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'requested' &&
+        incoming().keys().hasAll([
+          'userId', 'userName', 'specialistId', 'specialistName',
+          'specialistRole', 'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'userName', 'specialistId', 'specialistName',
+          'specialistRole', 'notes', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidCoachRequest(incoming()) &&
+        exists(/databases/$(database)/documents/specialists/$(incoming().specialistId));
+
+      allow update: if isValidCoachRequest(incoming()) &&
+        isValidId(requestId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])) ||
+          (existing().userId == request.auth.uid &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt']))
+        );
+
+      allow delete: if isSignedIn() && isValidId(requestId) && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll([
+          'userId', 'displayName', 'age', 'sex', 'heightCm', 'weightKg',
+          'waistCm', 'hipsCm', 'chestCm', 'dietPreference', 'goal',
+          'purchasedSupplement', 'exerciseLevel', 'allergies', 'medicalFlag',
+          'alarmTime', 'onboardingDone', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'age', 'sex', 'heightCm', 'weightKg',
+          'waistCm', 'hipsCm', 'chestCm', 'dietPreference', 'goal',
+          'purchasedSupplement', 'exerciseLevel', 'allergies', 'medicalFlag',
+          'alarmTime', 'wakeTime', 'sleepTime', 'goesToGym', 'gymFocus',
+          'notificationsEnabled', 'onboardingDone', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isValidUserProfile(incoming(), userId) &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'age', 'sex', 'heightCm', 'weightKg',
+          'waistCm', 'hipsCm', 'chestCm', 'dietPreference', 'goal',
+          'purchasedSupplement', 'exerciseLevel', 'allergies', 'medicalFlag',
+          'alarmTime', 'wakeTime', 'sleepTime', 'goesToGym', 'gymFocus',
+          'notificationsEnabled', 'onboardingDone', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /measurements/{measurementId} {
+        allow get: if isOwner(userId) && isValidId(measurementId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(measurementId) &&
+          incoming().keys().hasAll(['userId', 'dateLabel', 'weightKg', 'waistCm', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'dateLabel', 'weightKg', 'waistCm', 'createdAt']) &&
+          isValidMeasurement(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(measurementId);
+      }
+
+      match /challenges/{challengeId} {
+        allow get: if isOwner(userId) && isValidId(challengeId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(challengeId) &&
+          incoming().keys().hasAll([
+            'userId', 'dateKey', 'dateLabel', 'exerciseLevel',
+            'alarmTimeLabel', 'status', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'dateKey', 'dateLabel', 'exerciseLevel',
+            'alarmTimeLabel', 'status', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidChallenge(incoming(), userId);
+
+        allow update: if isValidChallenge(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(challengeId) &&
+          incoming().userId == existing().userId &&
+          incoming().dateKey == existing().dateKey &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'dateLabel', 'exerciseLevel', 'alarmTimeLabel', 'status', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(challengeId);
+      }
+
+      match /stack/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(itemId) &&
+          incoming().keys().hasAll(['userId', 'productId', 'name', 'priceDisplay', 'channel', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'productId', 'name', 'priceDisplay', 'channel', 'createdAt']) &&
+          isValidStackItem(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /aiPlans/{planId} {
+        allow get: if isOwner(userId) && isValidId(planId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(planId) &&
+          incoming().keys().hasAll(['userId', 'dateKey', 'summary', 'slots', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'dateKey', 'summary', 'slots', 'createdAt']) &&
+          isValidAiPlan(incoming(), userId);
+
+        allow update: if isValidAiPlan(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(planId) &&
+          incoming().userId == existing().userId &&
+          incoming().dateKey == existing().dateKey &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'summary', 'slots'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(planId);
+      }
+    }
+  }
+}

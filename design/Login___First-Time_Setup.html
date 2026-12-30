@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; First-Time Setup — Dinacharya</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7a4b52565b9921ec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E11D48',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#003A3E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5257',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D6264',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0E7E9',
+        'light-on-secondary-container': '#1F3436',
+        'light-tertiary': '#6D001C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#98002A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-dim': '#D9DADA',
+        'light-surface-bright': '#F8FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#EDEEEE',
+        'light-surface-container-high': '#E7E8E8',
+        'light-surface-container-highest': '#E1E3E3',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DBE4E5',
+        'light-on-surface-variant': '#404849',
+        'light-outline': '#707979',
+        'light-outline-variant': '#BFC8C9',
+        'light-inverse-surface': '#2E3131',
+        'light-inverse-on-surface': '#EFF1F1',
+        'light-inverse-primary': '#96D0D6',
+        'dark-primary': '#96D0D6',
+        'dark-on-primary': '#00363A',
+        'dark-primary-container': '#0F5257',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4CBCD',
+        'dark-on-secondary': '#1F3436',
+        'dark-secondary-container': '#384D4F',
+        'dark-on-secondary-container': '#D0E7E9',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#68001A',
+        'dark-tertiary-container': '#98002A',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E3',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#373A3A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E3',
+        'dark-surface-variant': '#404849',
+        'dark-on-surface-variant': '#BFC8C9',
+        'dark-outline': '#899293',
+        'dark-outline-variant': '#404849',
+        'dark-inverse-surface': '#E1E3E3',
+        'dark-inverse-on-surface': '#2E3131',
+        'dark-inverse-primary': '#2B676C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen bg-light-surface flex flex-col">
+    <!-- Onboarding Brand Header (No App Nav) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-md mx-auto px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">self_improvement</span>
+          </span>
+          <div>
+            <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dinacharya</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Supplement &amp; routine companion</p>
+          </div>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">New user</span>
+      </div>
+    </header>
+
+    <main class="max-w-md w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-section">
+      <!-- 1. Login / Account Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Sign in to start</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sync your supplement stack &amp; daily routine</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Phone or email</span>
+            <input type="text" placeholder="+91 98765 43210 or you@email.com" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Password</span>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" placeholder="Enter password" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-10 py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface">
+                <span id="eye-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Body Measurements -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Measurements</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Age (13+ yrs)</span>
+            <input type="number" min="13" value="29" inputmode="numeric" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Height (cm)</span>
+            <input type="number" value="174" inputmode="decimal" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Weight (kg)</span>
+            <input type="number" step="0.1" value="68.5" inputmode="decimal" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Waist (cm)</span>
+            <input type="number" value="84" inputmode="decimal" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. Diet & Result Wanted -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Diet Preference</h2>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Diet preference">
+            <button type="button" data-diet="Vegetarian" aria-pressed="true" class="onb-diet-chip py-gutter-sm px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Vegetarian</span>
+            </button>
+            <button type="button" data-diet="Eggetarian" aria-pressed="false" class="onb-diet-chip py-gutter-sm px-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Eggetarian</span>
+            </button>
+            <button type="button" data-diet="Non-Veg" aria-pressed="false" class="onb-diet-chip py-gutter-sm px-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Non-Veg</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Result You Want</h2>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Fitness goal">
+            <button type="button" data-goal="lose" aria-pressed="false" class="onb-goal-chip py-gutter-sm px-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Lose Weight</span>
+            </button>
+            <button type="button" data-goal="gain" aria-pressed="false" class="onb-goal-chip py-gutter-sm px-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Gain Weight</span>
+            </button>
+            <button type="button" data-goal="muscle" aria-pressed="true" class="onb-goal-chip py-gutter-sm px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Build Muscle</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Purchased Supplements -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Purchased Supplement</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Select the product you already bought</p>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Purchased supplement">
+          <button type="button" data-product="Plant / Whey Protein" aria-pressed="true" class="prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Whey / Plant Protein</span>
+          </button>
+          <button type="button" data-product="Mass Gainer" aria-pressed="false" class="prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Mass Gainer</span>
+          </button>
+          <button type="button" data-product="L-Carnitine" aria-pressed="false" class="prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">L-Carnitine Burn</span>
+          </button>
+          <button type="button" data-product="Creatine" aria-pressed="false" class="prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Creatine</span>
+          </button>
+          <button type="button" data-product="None" aria-pressed="false" class="prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">None yet</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Suggested Supplement Booster -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Recommended Stack Booster</p>
+            <h2 id="rec-title" class="font-headline text-headline-md text-light-on-surface mt-0.5" data-design-text-token="headline-md">Creatine Monohydrate (3 g/day)</h2>
+          </div>
+          <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="accent" role="status" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Speeds goal</span>
+        </header>
+
+        <p id="rec-reason" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Pairs with your Whey / Plant Protein to boost strength output and lean muscle recovery.
+        </p>
+
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="rec-price" class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">₹799 · 60 servings</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">In-app or web store</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-buy-in-app" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-sm">Buy in app</span>
+            </button>
+            <button id="btn-buy-web" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-sm">Buy on website</span>
+            </button>
+          </div>
+          <p id="web-store-note" hidden class="font-body text-body-sm text-light-primary" data-design-text-token="body-sm">
+            Opening dinacharya.in/store with your stack pre-selected.
+          </p>
+        </footer>
+      </article>
+
+      <!-- 6. Search More Products -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Search More Products</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Explore supplements available in-app &amp; on website</p>
+          </div>
+          <a href="../supplements-catalog/SupplementsCatalog.html" class="shrink-0 inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            View all
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-body-md" aria-hidden="true">search</span>
+          <input id="product-search-input" type="search" placeholder="Search Whey, Creatine, Omega-3..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div id="product-search-results" class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Omega-3 + Vitamin D3</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹599 · Joint &amp; recovery</p>
+            </div>
+            <button type="button" data-buy-name="Omega-3 + Vitamin D3" data-buy-price="₹599" class="search-buy-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Buy</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Plant Protein Isolate</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹1,299 · 24 g protein/scoop</p>
+            </div>
+            <button type="button" data-buy-name="Plant Protein Isolate" data-buy-price="₹1,299" class="search-buy-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Buy</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ashwagandha KSM-66</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹499 · Sleep &amp; stress</p>
+            </div>
+            <button type="button" data-buy-name="Ashwagandha KSM-66" data-buy-price="₹499" class="search-buy-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Buy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Submit CTA -->
+      <a href="../today-routine/TodayRoutine.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Save &amp; start daily routine</span>
+      </a>
+    </main>
+
+    <!-- In-App Purchase Checkout Drawer -->
+    <div id="iap-drawer-backdrop" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-end justify-center">
+      <section aria-label="In-app supplement purchase" class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl p-gutter-xl flex flex-col gap-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">In-App Purchase</p>
+            <h3 id="iap-item-name" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Creatine Monohydrate (3 g/day)</h3>
+          </div>
+          <button id="close-iap-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close checkout" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Pay via UPI / Card / Store Pay</span>
+          <span id="iap-item-price" class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">₹799</span>
+        </div>
+
+        <button id="confirm-iap-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+          Complete in-app purchase
+        </button>
+        <p id="iap-success-msg" hidden class="font-body text-body-sm text-success text-center" data-design-text-token="body-sm">
+          Order confirmed and added to your daily stack.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const eyeIcon = document.getElementById('eye-icon');
+      document.getElementById('toggle-password').addEventListener('click', () => {
+        const hidden = pwInput.type === 'password';
+        pwInput.type = hidden ? 'text' : 'password';
+        eyeIcon.textContent = hidden ? 'visibility_off' : 'visibility';
+      });
+
+      function bindSingleSelect(selector, activeCls, idleCls, onPick) {
+        const items = document.querySelectorAll(selector);
+        items.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            items.forEach((b) => {
+              const on = b === btn;
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+              b.className = on ? activeCls : idleCls;
+            });
+            if (onPick) onPick(btn);
+          });
+        });
+      }
+
+      bindSingleSelect(
+        '.onb-diet-chip',
+        'onb-diet-chip py-gutter-sm px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change',
+        'onb-diet-chip py-gutter-sm px-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change'
+      );
+
+      let currentGoal = 'muscle';
+      let currentProduct = 'Plant / Whey Protein';
+      const recs = {
+        lose: {
+          title: 'L-Carnitine + Green Tea Extract',
+          reason: 'Supports fat metabolism alongside your calorie deficit and morning cardio.',
+          price: '₹899 · 30 servings'
+        },
+        gain: {
+          title: 'Clean Mass Gainer + Digestive Enzymes',
+          reason: 'Adds 450 clean kcal per shake to help you hit your daily surplus comfortably.',
+          price: '₹1,499 · 20 servings'
+        },
+        muscle: {
+          title: 'Creatine Monohydrate (3 g/day)',
+          reason: 'Pairs with your protein intake to boost strength output and lean muscle recovery.',
+          price: '₹799 · 60 servings'
+        }
+      };
+
+      function updateRec() {
+        const r = recs[currentGoal];
+        document.getElementById('rec-title').textContent = r.title;
+        document.getElementById('rec-reason').textContent = r.reason;
+        document.getElementById('rec-price').textContent = r.price;
+      }
+
+      bindSingleSelect(
+        '.onb-goal-chip',
+        'onb-goal-chip py-gutter-sm px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change',
+        'onb-goal-chip py-gutter-sm px-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change',
+        (btn) => { currentGoal = btn.getAttribute('data-goal'); updateRec(); }
+      );
+
+      bindSingleSelect(
+        '.prod-chip',
+        'prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change',
+        'prod-chip py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change',
+        (btn) => { currentProduct = btn.getAttribute('data-product'); updateRec(); }
+      );
+
+      const iapDrawer = document.getElementById('iap-drawer-backdrop');
+      const iapSuccess = document.getElementById('iap-success-msg');
+      document.getElementById('btn-buy-in-app').addEventListener('click', () => {
+        const r = recs[currentGoal];
+        document.getElementById('iap-item-name').textContent = r.title;
+        document.getElementById('iap-item-price').textContent = r.price.split(' · ')[0];
+        iapSuccess.hidden = true;
+        iapDrawer.hidden = false;
+      });
+      document.getElementById('close-iap-drawer').addEventListener('click', () => { iapDrawer.hidden = true; });
+      iapDrawer.addEventListener('click', (e) => { if (e.target === iapDrawer) iapDrawer.hidden = true; });
+      document.getElementById('confirm-iap-btn').addEventListener('click', () => { iapSuccess.hidden = false; });
+      document.getElementById('btn-buy-web').addEventListener('click', () => {
+        document.getElementById('web-store-note').hidden = false;
+      });
+
+      const catalog = [
+        { name: 'Omega-3 + Vitamin D3', desc: '₹599 · Joint & recovery', price: '₹599' },
+        { name: 'Plant Protein Isolate', desc: '₹1,299 · 24 g protein/scoop', price: '₹1,299' },
+        { name: 'Ashwagandha KSM-66', desc: '₹499 · Sleep & stress', price: '₹499' },
+        { name: 'Whey Isolate Unflavoured', desc: '₹1,699 · 27 g protein/scoop', price: '₹1,699' },
+        { name: 'Creatine Monohydrate', desc: '₹799 · 60 servings', price: '₹799' },
+        { name: 'L-Carnitine Liquid', desc: '₹899 · 30 servings', price: '₹899' }
+      ];
+      const searchInput = document.getElementById('product-search-input');
+      const resultsBox = document.getElementById('product-search-results');
+
+      function bindSearchBuy() {
+        resultsBox.querySelectorAll('.search-buy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('iap-item-name').textContent = btn.getAttribute('data-buy-name');
+            document.getElementById('iap-item-price').textContent = btn.getAttribute('data-buy-price');
+            iapSuccess.hidden = true;
+            iapDrawer.hidden = false;
+          });
+        });
+      }
+      bindSearchBuy();
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const matches = (q ? catalog.filter((p) => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)) : catalog.slice(0, 3));
+        if (!matches.length) {
+          resultsBox.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant">No matching supplements found.</p>';
+          return;
+        }
+        resultsBox.innerHTML = matches.map((p) => `
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${p.name}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">${p.desc}</p>
+            </div>
+            <button type="button" data-buy-name="${p.name}" data-buy-price="${p.price}" class="search-buy-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Buy</span>
+            </button>
+          </div>
+        `).join('');
+        bindSearchBuy();
+      });
+    })();
+  </script>
+
+
+</body></html>

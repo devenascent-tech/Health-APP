@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">Dinacharya</string>
+    <string name="app_tagline">Supplement &amp; routine companion</string>
+    <string name="badge_new_user">New user</string>
+    <string name="sign_in_title">Sign in to start</string>
+    <string name="sign_in_subtitle">Sync your supplement stack &amp; daily routine</string>
+    <string name="sign_in_google_button">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="your_measurements">Your Measurements</string>
+    <string name="diet_preference">Diet Preference</string>
+    <string name="result_you_want">Result You Want</string>
+    <string name="purchased_supplement">Purchased Supplement</string>
+    <string name="purchased_supplement_subtitle">Select the product you already bought</string>
+    <string name="recommended_stack_booster">Recommended Stack Booster</string>
+    <string name="speeds_goal">Speeds goal</string>
+    <string name="in_app_or_web_store">In-app or web store</string>
+    <string name="buy_in_app">Buy in app</string>
+    <string name="buy_on_website">Buy on website</string>
+    <string name="search_more_products">Search More Products</string>
+    <string name="search_more_subtitle">Explore supplements available in-app &amp; on website</string>
+    <string name="view_all">View all</string>
+    <string name="save_start_routine">Save &amp; start daily routine</string>
+
+    <string name="tab_today">Today</string>
+    <string name="tab_profile">Profile</string>
+    <string name="tab_meals">Meals</string>
+    <string name="tab_history">History</string>
+
+    <string name="all_supplements_title">All Supplements</string>
+    <string name="all_supplements_subtitle">Buy in-app or on dinacharya.in</string>
+    <string name="in_app_purchase">In-App Purchase</string>
+    <string name="pay_via_methods">Pay via UPI / Card / Store Pay</string>
+    <string name="complete_in_app_purchase">Complete in-app purchase</string>
+    <string name="order_confirmed_msg">Order confirmed and added to your daily stack.</string>
+
+    <string name="routine_disclaimer">General fitness guidance synced to your account, not medical advice.</string>
+    <string name="nutrition_disclaimer">General nutrition guidance only; review with a dietitian.</string>
+    <string name="safe_mode_title">Safe Mode Active</string>
+    <string name="safe_mode_body">Under-18s and users with a medical flag receive no automated calorie targets, meal plans, or AI day plans. Consult a doctor for personalised guidance.</string>
+
+    <string name="ai_planner_subtitle">Gemini AI · Firebase AI Logic</string>
+    <string name="ai_planner_title">AI Day Planner</string>
+    <string name="ai_consent_text">I consent to sending my profile &amp; body measurements to Gemini AI for personalised day scheduling.</string>
+    <string name="ai_generate_button">Generate AI day plan</string>
+    <string name="ai_consent_required">Please tick consent before requesting an AI plan.</string>
+
+    <string name="content_desc_brand_logo">Dinacharya logo</string>
+    <string name="content_desc_back">Back</string>
+    <string name="content_desc_close">Close</string>
+    <string name="content_desc_search">Search supplements</string>
+    <string name="content_desc_alarm_active">Daily alarm active</string>
+</resources>

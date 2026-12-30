@@ -1,0 +1,6 @@
+{
+  "name": "Dinacharya",
+  "description": "Supplement, routine, Indian health metrics, meal planning, and AI day scheduler companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

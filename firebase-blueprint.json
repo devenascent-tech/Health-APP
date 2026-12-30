@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User wellness profile, sleep/wake schedule, gym preference, measurements, and onboarding state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "age": { "type": "integer" },
+        "sex": { "type": "string", "enum": ["Male", "Female"] },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "hipsCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "dietPreference": { "type": "string", "enum": ["Vegetarian", "Eggetarian", "Non-Veg"] },
+        "goal": { "type": "string", "enum": ["lose", "gain", "muscle", "maintain"] },
+        "purchasedSupplement": { "type": "string" },
+        "exerciseLevel": { "type": "string", "enum": ["Mild", "Moderate", "Intense"] },
+        "allergies": { "type": "array" },
+        "medicalFlag": { "type": "boolean" },
+        "alarmTime": { "type": "string" },
+        "wakeTime": { "type": "string" },
+        "sleepTime": { "type": "string" },
+        "goesToGym": { "type": "boolean" },
+        "gymFocus": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "onboardingDone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "age", "sex", "heightCm", "weightKg", "waistCm", "hipsCm", "chestCm", "dietPreference", "goal", "purchasedSupplement", "exerciseLevel", "allergies", "medicalFlag", "alarmTime", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "MeasurementLog": {
+      "title": "MeasurementLog",
+      "description": "Dated weight and waist measurement check-in entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateLabel", "weightKg", "waistCm", "createdAt"]
+    },
+    "ChallengeLog": {
+      "title": "ChallengeLog",
+      "description": "Daily challenge alarm response for a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "exerciseLevel": { "type": "string", "enum": ["Mild", "Moderate", "Intense"] },
+        "alarmTimeLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["due", "completed", "delayed", "skipped"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "dateLabel", "exerciseLevel", "alarmTimeLabel", "status", "createdAt", "updatedAt"]
+    },
+    "PurchasedSupplement": {
+      "title": "PurchasedSupplement",
+      "description": "Supplement added to the user's stack via in-app checkout or website redirect.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "priceDisplay": { "type": "string" },
+        "channel": { "type": "string", "enum": ["in_app", "website"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "name", "priceDisplay", "channel", "createdAt"]
+    },
+    "AiDayPlan": {
+      "title": "AiDayPlan",
+      "description": "Structured Gemini-generated daily schedule for meals, supplements, and mobility.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "summary": { "type": "string" },
+        "slots": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "summary", "slots", "createdAt"]
+    },
+    "SpecialistProfile": {
+      "title": "SpecialistProfile",
+      "description": "Personal trainer or dietician profile managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["trainer", "dietician"] },
+        "specialty": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "certification": { "type": "string" },
+        "monthlyFee": { "type": "string" },
+        "availability": { "type": "string" },
+        "bio": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "specialty", "experienceYears", "certification", "monthlyFee", "availability", "bio", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CoachAssignmentRequest": {
+      "title": "CoachAssignmentRequest",
+      "description": "User request to assign a personal trainer or dietician; admin confirms assignment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "specialistId": { "type": "string" },
+        "specialistName": { "type": "string" },
+        "specialistRole": { "type": "string", "enum": ["trainer", "dietician"] },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["requested", "assigned", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "specialistId", "specialistName", "specialistRole", "notes", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-isolated Dinacharya user profile and settings."
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": { "$ref": "MeasurementLog" },
+      "description": "Owner-isolated dated weight and waist check-in history."
+    },
+    "/users/{userId}/challenges/{challengeId}": {
+      "schema": { "$ref": "ChallengeLog" },
+      "description": "Owner-isolated daily challenge alarm response records."
+    },
+    "/users/{userId}/stack/{itemId}": {
+      "schema": { "$ref": "PurchasedSupplement" },
+      "description": "Owner-isolated purchased supplements."
+    },
+    "/users/{userId}/aiPlans/{planId}": {
+      "schema": { "$ref": "AiDayPlan" },
+      "description": "Owner-isolated Gemini-generated day plans."
+    },
+    "/specialists/{specialistId}": {
+      "schema": { "$ref": "SpecialistProfile" },
+      "description": "Trainer and dietician directory; readable by signed-in users, writable only by admins."
+    },
+    "/coachRequests/{requestId}": {
+      "schema": { "$ref": "CoachAssignmentRequest" },
+      "description": "Coach assignment requests; owner can create/read/delete own requests, admin can read and confirm/assign."
+    }
+  }
+}
